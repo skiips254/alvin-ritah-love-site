@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever 💍</title>
+
+<!-- 💖 FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: radial-gradient(circle at top, #5a0f1f, #2a0810 60%, #000);
+    color: white;
+
+    text-align: center;
+    padding: 60px 20px 120px;
+
+    animation: pulseBg 3s infinite;
+}
+
+@keyframes pulseBg {
+    0%,100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+#message {
+    max-width: 700px;
+    margin: auto;
+}
+
+#message p {
+    font-size: 1.9em;
+    line-height: 1.9;
+    color: #ffe4ec;
+    text-shadow: 0 0 8px rgba(255, 105, 135, 0.3);
+}
+
+.ring {
+    font-size: 80px;
+    margin-top: 20px;
+    transition: 0.7s ease;
+}
+
+.ring.open {
+    transform: scale(1.6) rotate(25deg);
+    filter: drop-shadow(0 0 20px gold);
+}
+
+#foreverBtn {
+    margin-top: 40px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+
+    background: white;
+    color: #4A0E1E;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#foreverBtn:hover {
+    background: #ff4b6e;
+    color: white;
+    transform: scale(1.1);
+}
+
+#finalMessage {
+    margin-top: 70px;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2em;
+
+    color: #ffd6e0;
+
+    text-shadow:
+        0 0 10px #ff4b6e,
+        0 0 30px #ff4b6e,
+        0 0 60px #ff99aa;
+
+    display: none;
+}
+
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background: #ffd6e0;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.firework {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 1s forwards;
+}
+
+@keyframes explode {
+    from { transform: translate(0,0); opacity: 1; }
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: explode 1s forwards;
+}
+
+.sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 1s forwards;
+}
+
+@keyframes sparkle {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0); opacity: 0; }
+}
+
+.back-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+
+    background: white;
+    color: #4A0E1E;
+
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="message">
+    <p>Ritah… 💖</p>
+    <p>You are my forever love ❤️</p>
+    <p>No matter what happens… I will always choose you 💞</p>
+    <p>Will you stay with me forever? 💍</p>
+
+    <div class="ring" id="ring">💍</div>
+
+    <button id="foreverBtn">Yes, forever🥺 💖</button>
+
+    <div id="finalMessage"></div>
+</div>
+
+<a href="page2.html">
+    <button class="back-btn">💞 Back</button>
+</a>
+
+<!-- 🎵 FIXED MUSIC -->
+<audio id="bg-music" loop preload="auto">
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+/* 🔥 IMPROVED SYNC */
+window.addEventListener("load", () => {
+
+    let savedTime = localStorage.getItem("musicTime");
+
+    if (savedTime) {
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            setTimeout(() => music.play(), 100);
+        });
+    }
+
+    setInterval(() => {
+        localStorage.setItem("musicTime", music.currentTime);
+    }, 200);
+});
+
+/* ✍️ TYPEWRITER */
+function typeWriter(text, element) {
+    let i = 0;
+    const cursor = '<span class="cursor"></span>';
+
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML = text.substring(0, i+1) + cursor;
+            i++;
+            setTimeout(typing, 60);
+        } else {
+            element.innerHTML = text;
+        }
+    }
+
+    typing();
+}
+
+/* 💍 CLICK MAGIC */
+document.getElementById("foreverBtn").onclick = () => {
+
+    document.getElementById("ring").classList.add("open");
+
+    const colors = ["#ff4b6e", "#ffd700", "#ff69b4", "#ffffff"];
+
+    for (let i = 0; i < 80; i++) {
+        let f = document.createElement("div");
+        f.className = "firework";
+
+        let x = (Math.random() - 0.5) * 700 + "px";
+        let y = (Math.random() - 0.5) * 700 + "px";
+
+        f.style.setProperty("--x", x);
+        f.style.setProperty("--y", y);
+        f.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+        f.style.left = "50%";
+        f.style.top = "50%";
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+
+    for (let i = 0; i < 40; i++) {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+
+        let x = (Math.random() - 0.5) * 600 + "px";
+        let y = (Math.random() - 0.5) * 600 + "px";
+
+        h.style.setProperty("--x", x);
+        h.style.setProperty("--y", y);
+
+        h.style.left = "50%";
+        h.style.top = "50%";
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+    }
+
+    for (let i = 0; i < 50; i++) {
+        let s = document.createElement("div");
+        s.className = "sparkle";
+
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+    }
+
+    const final = document.getElementById("finalMessage");
+    final.style.display = "block";
+
+    typeWriter("💍 ALVIN ❤️ RITAH ♾️ FOREVER 💖", final);
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alvin ❤️ Ritah</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<!-- 💖 FIXED BODY (IMPORTANT) -->
+<body class="page1">
+
+<!-- ❤️ FLOATING HEARTS -->
+<div class="hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💗</span>
+    <span>💘</span>
+    <span>💞</span>
+</div>
+
+<!-- 💖 CONTENT -->
+<div class="container">
+    <h1>Welcome, my love 💕</h1>
+    <h2>I LOVE YOU BABE</h2>
+    <p id="intro-text"></p>
+</div>
+
+<!-- 💌 BUTTON -->
+<button onclick="goNext()">Open my heart 💌</button>
+
+<!-- 🌑 TRANSITION OVERLAY -->
+<div class="transition-overlay" id="overlay"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bg-music" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "I created this little space just for you—a place where my heart speaks only for you 💖";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("intro-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+
+window.addEventListener("load", () => {
+    type();
+
+    const music = document.getElementById("bg-music");
+
+    let savedTime = localStorage.getItem("musicTime");
+    if (savedTime) {
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+
+    setInterval(() => {
+        localStorage.setItem("musicTime", music.currentTime);
+    }, 500);
+});
+
+/* 💖 TRANSITION FUNCTION */
+function goNext() {
+
+    const overlay = document.getElementById("overlay");
+    document.body.classList.add("page-zoom-out");
+    overlay.classList.add("active");
+
+    for (let i = 0; i < 25; i++) {
+        let s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+    }
+
+    for (let i = 0; i < 15; i++) {
+        let h = document.createElement("div");
+        h.className = "heart-burst";
+        h.innerHTML = "❤️";
+        h.style.left = "50%";
+        h.style.top = "50%";
+
+        let x = (Math.random() - 0.5) * 300 + "px";
+        let y = (Math.random() - 0.5) * 300 + "px";
+
+        h.style.setProperty("--x", x);
+        h.style.setProperty("--y", y);
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+    }
+
+    setTimeout(() => {
+        window.location.href = "page2.html";
+    }, 900);
+}
+</script>
+
+</body>
+</html>

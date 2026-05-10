@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 💖</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 💖 ORBITING IMAGES -->
+<div class="orbit">
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+    <img src="img4.jpg">
+
+    <!-- 💖 CENTER IMAGE -->
+    <img src="img5.jpg" class="center-img">
+</div>
+
+<!-- 💖 STORY -->
+<div class="story">
+
+    <div class="step">💖 Baby… I don’t even know how to fully explain what you mean to me.</div>
+
+    <div class="step">💞 You came into my life and became my peace.</div>
+
+    <div class="step">💬 I was always there for you because I cared deeply about you.</div>
+
+    <div class="step">💖 And slowly… I fell for you without realizing it.</div>
+
+    <div class="step">📅 On 27th November 2024, I told you how I felt.</div>
+
+    <div class="step">⏳ You asked me to wait… and I waited because it was always you.</div>
+
+    <div class="step">💞 On 20th December 2024, you said you loved me too ❤️</div>
+
+    <div class="step">💍 That day I promised to love you forever.</div>
+
+    <div class="step">♾️ “We fight, we fix, we stay.”</div>
+
+    <div class="step final">
+        💍 ALVIN ❤️ HEARTS 💖 RITAH 💞💍
+    </div>
+
+</div>
+
+<!-- 💖 BUTTONS -->
+<div class="buttons">
+    <a href="index.html">
+        <button>💖 Home</button>
+    </a>
+
+    <a href="page3.html">
+        <button>Next ➡</button>
+    </a>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bg-music" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+
+    const music = document.getElementById("bg-music");
+
+    let savedTime = localStorage.getItem("musicTime");
+
+    if (savedTime) {
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+
+    setInterval(() => {
+        localStorage.setItem("musicTime", music.currentTime);
+    }, 500);
+
+    /* 💖 story animation */
+    const steps = document.querySelectorAll(".step");
+
+    steps.forEach((step, i) => {
+        setTimeout(() => {
+            step.classList.add("show");
+        }, i * 900);
+    });
+
+    /* ✨ sparkles */
+    setInterval(() => {
+
+        let s = document.createElement("div");
+
+        s.className = "sparkle";
+
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(s);
+
+        setTimeout(() => {
+            s.remove();
+        }, 1000);
+
+    }, 300);
+
+});
+</script>
+
+<style>
+
+/* 💖 PAGE 2 CONTENT */
+.story {
+    max-width: 800px;
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+
+    padding: 40px 20px 120px;
+}
+
+/* 💖 animated steps */
+.step {
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition: 1.2s ease;
+
+    font-size: 1.4em;
+    margin: 22px 0;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.step.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 💖 final text */
+.final {
+    font-size: 1.8em;
+    color: #ffb3c1;
+
+    margin-top: 40px;
+
+    text-shadow: 0 0 20px #ff4b6e;
+
+    animation: glow 2s infinite ease-in-out;
+}
+
+/* ✨ glow animation */
+@keyframes glow {
+
+    0%,100% {
+        text-shadow: 0 0 10px #ff4b6e;
+    }
+
+    50% {
+        text-shadow: 0 0 25px #ff4b6e;
+    }
+}
+
+/* ✨ sparkles */
+.sparkle {
+    position: fixed;
+
+    width: 6px;
+    height: 6px;
+
+    background: white;
+    border-radius: 50%;
+
+    opacity: 0.8;
+
+    animation: sparkleMove 1s linear forwards;
+
+    z-index: 1;
+}
+
+@keyframes sparkleMove {
+
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+</style>
+
+</body>
+</html>
