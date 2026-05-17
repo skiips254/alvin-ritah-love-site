@@ -7,6 +7,7 @@ body {
     overflow-x: hidden;
 }
 
+/* ========================= */
 /* 💖 PAGE 1 */
 .page1 {
     height: 100vh;
@@ -14,17 +15,16 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    overflow: hidden;
 }
 
-/* 💌 CONTAINER */
+/* 💌 container */
 .container {
     max-width: 650px;
     padding: 20px;
     animation: fadeIn 1.5s ease;
 }
 
-/* 💖 TEXT */
+/* 💖 text */
 h1 {
     font-size: 2.5em;
 }
@@ -52,36 +52,32 @@ p {
     border-radius: 999px;
     background: white;
     color: #4A0E1E;
-    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
     animation: floatButton 3s ease-in-out infinite;
-    transition: 0.3s;
 }
 
 .page1 button:hover {
     background: #ff4b6e;
     color: white;
-    transform: translateY(-50%) scale(1.08);
 }
 
-/* 💖 STORY */
+/* ========================= */
+/* 💖 PAGE 2 STORY */
 .story {
     max-width: 800px;
     margin: auto;
+    padding: 40px 20px 120px;
     position: relative;
     z-index: 2;
-    padding: 40px 20px 120px;
 }
 
-/* 💖 STORY STEPS */
 .step {
     opacity: 0;
     transform: translateY(20px);
     transition: 1.2s ease;
     font-size: 1.4em;
     margin: 22px 0;
-    line-height: 1.6;
     text-align: center;
 }
 
@@ -90,7 +86,7 @@ p {
     transform: translateY(0);
 }
 
-/* 💖 COUNTDOWN */
+/* 💖 countdown */
 .countdown {
     font-size: 1.8em;
     color: #ffd6df;
@@ -98,15 +94,16 @@ p {
     animation: glow 2s infinite ease-in-out;
 }
 
-/* 💖 FINAL TEXT */
+/* 💖 final */
 .final {
     font-size: 1.8em;
     color: #ffb3c1;
-    margin-top: 40px;
     text-shadow: 0 0 20px #ff4b6e;
     animation: glow 2s infinite ease-in-out;
+    margin-top: 40px;
 }
 
+/* ========================= */
 /* 💖 ORBIT */
 .orbit {
     position: fixed;
@@ -119,7 +116,6 @@ p {
     z-index: 0;
 }
 
-/* 💖 ORBIT IMAGES */
 .orbit img {
     width: 70px;
     height: 70px;
@@ -130,48 +126,32 @@ p {
     animation: pulse 3s ease-in-out infinite;
 }
 
-/* 💖 IMAGE POSITIONS */
-.orbit img:nth-child(1) {
-    top: -80px;
-    left: 75px;
-}
+/* positions */
+.orbit img:nth-child(1) { top: -80px; left: 75px; }
+.orbit img:nth-child(2) { top: 75px; right: -80px; }
+.orbit img:nth-child(3) { bottom: -80px; left: 75px; }
+.orbit img:nth-child(4) { top: 75px; left: -80px; }
 
-.orbit img:nth-child(2) {
-    top: 75px;
-    right: -80px;
-}
-
-.orbit img:nth-child(3) {
-    bottom: -80px;
-    left: 75px;
-}
-
-.orbit img:nth-child(4) {
-    top: 75px;
-    left: -80px;
-}
-
-/* 💖 CENTER IMAGE */
+/* center image */
 .orbit .center-img {
     width: 85px;
     height: 85px;
-    object-fit: cover;
-    border-radius: 18px;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    border-radius: 18px;
     box-shadow: 0 0 25px rgba(255,255,255,0.5);
     animation: pulse 3s ease-in-out infinite;
 }
 
-/* 💖 BUTTONS */
+/* ========================= */
+/* 💖 BUTTONS PAGE 2 */
 .buttons {
-    margin-top: 40px;
     display: flex;
     justify-content: center;
     gap: 25px;
-    padding-bottom: 50px;
+    margin-top: 40px;
 }
 
 .buttons button {
@@ -182,90 +162,66 @@ p {
     color: #4A0E1E;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .buttons button:hover {
     background: #ff4b6e;
     color: white;
-    transform: scale(1.05);
 }
 
-/* ✨ SPARKLES */
+/* ========================= */
+/* 💖 HEARTS */
+.hearts span {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 6s linear infinite;
+}
+
+/* ========================= */
+/* 💖 SPARKLES */
 .sparkle {
     position: fixed;
     width: 6px;
     height: 6px;
     background: white;
     border-radius: 50%;
-    opacity: 0.8;
     animation: sparkleMove 1s linear forwards;
-    z-index: 1;
 }
 
-/* ✨ ANIMATIONS */
+/* ========================= */
+/* 💖 ANIMATIONS */
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
 @keyframes sparkleMove {
-    from {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    to {
-        transform: scale(0);
-        opacity: 0;
-    }
-}
-
-@keyframes glow {
-    0%,100% {
-        text-shadow: 0 0 10px #ff4b6e;
-    }
-
-    50% {
-        text-shadow: 0 0 25px #ff4b6e;
-    }
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0); opacity: 0; }
 }
 
 @keyframes spin {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @keyframes pulse {
-    0%,100% {
-        transform: scale(1);
-        filter: brightness(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-        filter: brightness(1.3);
-    }
+    0%,100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.1); filter: brightness(1.3); }
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes floatButton {
-    0%,100% {
-        transform: translateY(-50%) translateY(0);
-    }
+    0%,100% { transform: translateY(-50%) translateY(0); }
+    50% { transform: translateY(-50%) translateY(-10px); }
+}
 
-    50% {
-        transform: translateY(-50%) translateY(-10px);
-    }
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 10px #ff4b6e; }
+    50% { text-shadow: 0 0 25px #ff4b6e; }
 }

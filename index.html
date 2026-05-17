@@ -1,16 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Alvin ❤️ Ritah</title>
 
 <link rel="stylesheet" href="styles.css">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* 🔒 PASSWORD SCREEN */
+.lock-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background: radial-gradient(circle, #5a0f1f, #2a0810, #000);
+    color: white;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+}
+
+.lock-screen input {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.lock-screen button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #4A0E1E;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lock-screen button:hover {
+    background: #ff4b6e;
+    color: white;
+}
+</style>
+
 </head>
 
-<!-- 💖 FIXED BODY (IMPORTANT) -->
-<body class="page1">
+<body>
+
+<!-- 🔒 PASSWORD SCREEN -->
+<div class="lock-screen" id="lockScreen">
+
+    <h1>💖 Enter Password 💖</h1>
+
+    <input type="password" id="password" placeholder="Enter code">
+
+    <button onclick="checkPassword()">Unlock 💌</button>
+
+</div>
+
+<!-- 💖 MAIN PAGE (hidden until unlocked) -->
+<div id="mainContent" style="display:none;" class="page1">
 
 <!-- ❤️ FLOATING HEARTS -->
 <div class="hearts">
@@ -32,7 +89,7 @@
 <!-- 💌 BUTTON -->
 <button onclick="goNext()">Open my heart 💌</button>
 
-<!-- 🌑 TRANSITION OVERLAY -->
+<!-- 🌑 TRANSITION -->
 <div class="transition-overlay" id="overlay"></div>
 
 <!-- 🎵 MUSIC -->
@@ -40,39 +97,61 @@
     <source src="love.mp3" type="audio/mpeg">
 </audio>
 
-<script>
-const text = "I created this little space just for you—a place where my heart speaks only for you 💖";
-let i = 0;
+</div>
 
-function type() {
-    if (i < text.length) {
-        document.getElementById("intro-text").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(type, 40);
+<script>
+
+function checkPassword() {
+    let pass = document.getElementById("password").value;
+
+    if (pass === "2120") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startPage();
+    } else {
+        alert("Wrong password 💔 Try again");
     }
 }
 
-window.addEventListener("load", () => {
+/* 💖 START MAIN PAGE */
+function startPage() {
+
+    const text = "I created this little space just for you—a place where my heart speaks only for you 💖";
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            document.getElementById("intro-text").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+
     type();
 
     const music = document.getElementById("bg-music");
 
-    let savedTime = localStorage.getItem("musicTime");
-    if (savedTime) {
-        music.currentTime = parseFloat(savedTime);
-    }
+    // 🔊 mobile autoplay fix
+    const playMusic = () => {
+        music.play().catch(() => {});
+        document.removeEventListener("click", playMusic);
+    };
 
-    music.play().catch(() => {});
+    document.addEventListener("click", playMusic);
+
+    let savedTime = localStorage.getItem("musicTime");
+    if (savedTime) music.currentTime = parseFloat(savedTime);
 
     setInterval(() => {
         localStorage.setItem("musicTime", music.currentTime);
     }, 500);
-});
+}
 
-/* 💖 TRANSITION FUNCTION */
+/* 💖 TRANSITION */
 function goNext() {
 
     const overlay = document.getElementById("overlay");
+
     document.body.classList.add("page-zoom-out");
     overlay.classList.add("active");
 
@@ -106,6 +185,7 @@ function goNext() {
         window.location.href = "page2.html";
     }, 900);
 }
+
 </script>
 
 </body>
