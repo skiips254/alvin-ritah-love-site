@@ -3,58 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alvin ❤️ Ritah</title>
+<title>Secret 💖</title>
 
-<link rel="stylesheet" href="styles.css">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-</head>
 
-<body class="page1">
-
-<div class="hearts">
-    <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💘</span><span>💞</span>
-</div>
-
-<div class="container">
-    <h1>Welcome My Love 💕</h1>
-    <h2>I LOVE YOU</h2>
-    <p id="intro-text"></p>
-</div>
-
-<button onclick="goNext()">Open my heart 💌</button>
-
-<audio id="bg-music" loop>
-    <source src="love.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-const text = "This space is made only for you 💖";
-let i = 0;
-
-function type() {
-    if (i < text.length) {
-        document.getElementById("intro-text").innerHTML += text[i];
-        i++;
-        setTimeout(type, 40);
-    }
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    background: radial-gradient(circle at top, #5a0f1f, #2a0810, #000);
+    color: white;
 }
 
-window.onload = () => {
-    type();
+.box {
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
 
-    const music = document.getElementById("bg-music");
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+}
 
-    // 💖 MOBILE SAFE MUSIC FIX
-    const playMusic = () => {
-        music.play().catch(() => {});
-        document.removeEventListener("click", playMusic);
-    };
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #4A0E1E;
+    cursor: pointer;
+    font-weight: bold;
+}
 
-    document.addEventListener("click", playMusic);
-};
+button:hover {
+    background: #ff4b6e;
+    color: white;
+}
 
-function goNext() {
-    window.location.href = "page2.html";
+.error {
+    color: red;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>💖 Enter Password</h1>
+    <p>Only for my love</p>
+
+    <input type="password" id="pass" placeholder="Enter code">
+
+    <br>
+
+    <button onclick="check()">Enter 💌</button>
+
+    <div class="error" id="error"></div>
+</div>
+
+<script>
+function check() {
+    if (document.getElementById("pass").value === "2120") {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("error").innerText = "Wrong password 💔";
+    }
 }
 </script>
 

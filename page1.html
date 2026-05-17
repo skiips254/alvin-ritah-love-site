@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alvin ❤️ Ritah</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body class="page1">
+
+<div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💘</span><span>💞</span>
+</div>
+
+<div class="container">
+    <h1>Welcome My Love 💕</h1>
+    <h2>I LOVE YOU</h2>
+    <p id="intro-text"></p>
+</div>
+
+<button onclick="goNext()">Open my heart 💌</button>
+
+<audio id="bg-music" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "This space is made only for you 💖";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("intro-text").innerHTML += text[i];
+        i++;
+        setTimeout(type, 40);
+    }
+}
+
+window.onload = () => {
+    type();
+
+    const music = document.getElementById("bg-music");
+
+    // 💖 MOBILE SAFE MUSIC FIX
+    const playMusic = () => {
+        music.play().catch(() => {});
+        document.removeEventListener("click", playMusic);
+    };
+
+    document.addEventListener("click", playMusic);
+};
+
+function goNext() {
+    window.location.href = "page2.html";
+}
+</script>
+
+</body>
+</html>
