@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For You 💖</title>
+<title>Alvin ❤️ Ritah</title>
 
 <link rel="stylesheet" href="styles.css">
 
@@ -44,6 +44,11 @@
     <div class="step">💍 That day I promised to love you forever.</div>
 
     <div class="step">♾️ “We fight, we fix, we stay.”</div>
+
+    <!-- 💖 LOVE COUNTDOWN -->
+    <div class="step countdown">
+        ❤️ Together for <span id="love-days"></span> days ❤️
+    </div>
 
     <div class="step final">
         💍 ALVIN ❤️ HEARTS 💖 RITAH 💞💍
@@ -92,6 +97,19 @@ window.addEventListener("load", () => {
             step.classList.add("show");
         }, i * 900);
     });
+
+    /* 💖 LOVE TIMER */
+    const startDate = new Date("2024-12-20");
+
+    const today = new Date();
+
+    const difference = today - startDate;
+
+    const daysTogether = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    document.getElementById("love-days").textContent = daysTogether;
 
     /* ✨ sparkles */
     setInterval(() => {
@@ -144,6 +162,16 @@ window.addEventListener("load", () => {
 .step.show {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* 💖 countdown */
+.countdown {
+    font-size: 1.8em;
+    color: #ffd6df;
+
+    text-shadow: 0 0 15px rgba(255,255,255,0.4);
+
+    animation: glow 2s infinite ease-in-out;
 }
 
 /* 💖 final text */

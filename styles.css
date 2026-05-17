@@ -184,6 +184,16 @@ p {
     transform: scale(1.05);
 }
 
+/* 💖 LOVE COUNTDOWN */
+.countdown {
+    font-size: 1.8em;
+    color: #ffd6df;
+
+    text-shadow: 0 0 15px rgba(255,255,255,0.4);
+
+    animation: glow 2s infinite ease-in-out;
+}
+
 /* ========================= */
 /* 💖 FLOATING HEARTS */
 /* ========================= */
@@ -261,6 +271,18 @@ p {
     50% {
         transform: scale(1.1);
         filter: brightness(1.3);
+    }
+}
+
+/* 💖 glow animation */
+@keyframes glow {
+
+    0%,100% {
+        text-shadow: 0 0 10px #ff4b6e;
+    }
+
+    50% {
+        text-shadow: 0 0 25px #ff4b6e;
     }
 }
 
