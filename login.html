@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    background: radial-gradient(circle at top, #5a0f1f, #2a0810, #000);
+    color: white;
+}
+
+.box {
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #4A0E1E;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #ff4b6e;
+    color: white;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>💖 Enter Password</h1>
+    <p>Only for my love</p>
+
+    <input type="password" id="pass" placeholder="Enter code">
+
+    <br>
+
+    <button onclick="check()">Enter 💌</button>
+
+    <div class="error" id="error"></div>
+</div>
+
+<script>
+function check() {
+    if (document.getElementById("pass").value === "2120") {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("error").innerText = "Wrong password 💔";
+    }
+}
+</script>
+
+</body>
+</html>

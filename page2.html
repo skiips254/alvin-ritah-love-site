@@ -1,14 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Alvin ❤️ Ritah</title>
 
 <link rel="stylesheet" href="styles.css">
-
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 </head>
 
@@ -30,22 +27,21 @@
 <!-- 💖 STORY -->
 <div class="story">
 
-    <div class="step">💖 Baby… I don’t even know how to fully explain what you mean to me.</div>
-    <div class="step">💞 You came into my life and became my peace.</div>
-    <div class="step">💬 I was always there for you because I cared deeply about you.</div>
-    <div class="step">💖 And slowly… I fell for you without realizing it.</div>
-    <div class="step">📅 On 27th November 2024, I told you how I felt.</div>
-    <div class="step">⏳ You asked me to wait… and I waited because it was always you.</div>
-    <div class="step">💞 On 20th December 2024, you said you loved me too ❤️</div>
-    <div class="step">💍 That day I promised to love you forever.</div>
-    <div class="step">♾️ “We fight, we fix, we stay.”</div>
+    <div class="step">💖 Baby… I don’t even know how to explain you.</div>
+    <div class="step">💞 You became my peace.</div>
+    <div class="step">💬 I always cared for you.</div>
+    <div class="step">💖 And I fell for you deeply.</div>
+    <div class="step">📅 27 Nov 2024 I told you.</div>
+    <div class="step">⏳ You asked me to wait… I waited.</div>
+    <div class="step">💞 20 Dec 2024 you said yes ❤️</div>
+    <div class="step">💍 I promised forever.</div>
+    <div class="step">♾️ We fight, we fix, we stay.</div>
 
-    <!-- 💖 COUNTDOWN -->
+    <!-- 💖 COUNT -->
     <div class="step countdown">
         ❤️ Together for <span id="love-days"></span> days ❤️
     </div>
 
-    <!-- 💖 FINAL -->
     <div class="step final">
         💍 ALVIN ❤️ HEARTS 💖 RITAH 💞💍
     </div>
@@ -54,15 +50,7 @@
 
 <!-- 💖 BUTTONS -->
 <div class="buttons">
-
-    <a href="index.html">
-        <button>💖 Home</button>
-    </a>
-
-    <a href="page3.html">
-        <button>Next ➡</button>
-    </a>
-
+    <a href="index.html"><button>💖 Home</button></a>
 </div>
 
 <!-- 🎵 MUSIC -->
@@ -71,90 +59,51 @@
 </audio>
 
 <script>
+window.onload = () => {
 
-window.addEventListener("load", () => {
-
-    /* 🎵 MUSIC FIX (PHONE FRIENDLY) */
     const music = document.getElementById("bg-music");
 
-    const playMusic = () => {
+    // 💖 FIXED MUSIC FOR ALL PHONES
+    const startMusic = () => {
         music.play().catch(() => {});
-        document.removeEventListener("click", playMusic);
+        document.removeEventListener("click", startMusic);
     };
 
-    document.addEventListener("click", playMusic);
+    document.addEventListener("click", startMusic);
 
-    let savedTime = localStorage.getItem("musicTime");
-    if (savedTime) music.currentTime = parseFloat(savedTime);
+    // ⏱ restore music time
+    let saved = localStorage.getItem("musicTime");
+    if (saved) music.currentTime = saved;
 
     setInterval(() => {
         localStorage.setItem("musicTime", music.currentTime);
     }, 500);
 
-    /* 💖 STORY ANIMATION */
-    const steps = document.querySelectorAll(".step");
-
-    steps.forEach((step, i) => {
-        setTimeout(() => {
-            step.classList.add("show");
-        }, i * 900);
+    // 💖 STORY ANIMATION
+    document.querySelectorAll(".step").forEach((el, i) => {
+        setTimeout(() => el.classList.add("show"), i * 900);
     });
 
-    /* 💖 LOVE COUNTDOWN */
-    const startDate = new Date("2024-12-20");
-    const today = new Date();
+    // 💖 LOVE DAYS COUNT
+    const start = new Date("2024-12-20");
+    const days = Math.floor((new Date() - start) / 86400000);
+    document.getElementById("love-days").innerText = days;
 
-    const daysTogether = Math.floor(
-        (today - startDate) / (1000 * 60 * 60 * 24)
-    );
-
-    document.getElementById("love-days").textContent = daysTogether;
-
-    /* 💖 SPARKLES */
+    // 💖 FALLING HEARTS
     setInterval(() => {
-
-        let s = document.createElement("div");
-
-        s.className = "sparkle";
-
-        s.style.left = Math.random() * window.innerWidth + "px";
-        s.style.top = Math.random() * window.innerHeight + "px";
-
-        document.body.appendChild(s);
-
-        setTimeout(() => {
-            s.remove();
-        }, 1000);
-
-    }, 300);
-
-    /* 💖 FALLING HEARTS */
-    setInterval(() => {
-
         let h = document.createElement("div");
         h.innerHTML = "💖";
-
         h.style.position = "fixed";
         h.style.left = Math.random() * window.innerWidth + "px";
         h.style.top = "-20px";
-
-        h.style.fontSize = "20px";
-        h.style.opacity = "0.8";
-        h.style.animation = "floatUp 4s linear forwards";
-        h.style.zIndex = "1";
-
+        h.style.fontSize = "18px";
+        h.style.animation = "floatUp 4s linear";
         document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }, 400);
 
-        setTimeout(() => {
-            h.remove();
-        }, 4000);
-
-    }, 500);
-
-});
-
+};
 </script>
 
 </body>
-
 </html>

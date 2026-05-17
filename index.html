@@ -1,191 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Alvin ❤️ Ritah</title>
 
 <link rel="stylesheet" href="styles.css">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-
-<style>
-/* 🔒 PASSWORD SCREEN */
-.lock-screen {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-
-    background: radial-gradient(circle, #5a0f1f, #2a0810, #000);
-    color: white;
-    text-align: center;
-    font-family: 'Dancing Script', cursive;
-}
-
-.lock-screen input {
-    padding: 12px;
-    border-radius: 10px;
-    border: none;
-    font-size: 18px;
-    text-align: center;
-    margin-top: 10px;
-}
-
-.lock-screen button {
-    margin-top: 15px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    background: white;
-    color: #4A0E1E;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.lock-screen button:hover {
-    background: #ff4b6e;
-    color: white;
-}
-</style>
-
 </head>
 
-<body>
+<body class="page1">
 
-<!-- 🔒 PASSWORD SCREEN -->
-<div class="lock-screen" id="lockScreen">
-
-    <h1>💖 Enter Password 💖</h1>
-
-    <input type="password" id="password" placeholder="Enter code">
-
-    <button onclick="checkPassword()">Unlock 💌</button>
-
-</div>
-
-<!-- 💖 MAIN PAGE (hidden until unlocked) -->
-<div id="mainContent" style="display:none;" class="page1">
-
-<!-- ❤️ FLOATING HEARTS -->
 <div class="hearts">
-    <span>❤️</span>
-    <span>💖</span>
-    <span>💕</span>
-    <span>💗</span>
-    <span>💘</span>
-    <span>💞</span>
+    <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💘</span><span>💞</span>
 </div>
 
-<!-- 💖 CONTENT -->
 <div class="container">
-    <h1>Welcome, my love 💕</h1>
-    <h2>I LOVE YOU BABE</h2>
+    <h1>Welcome My Love 💕</h1>
+    <h2>I LOVE YOU</h2>
     <p id="intro-text"></p>
 </div>
 
-<!-- 💌 BUTTON -->
 <button onclick="goNext()">Open my heart 💌</button>
 
-<!-- 🌑 TRANSITION -->
-<div class="transition-overlay" id="overlay"></div>
-
-<!-- 🎵 MUSIC -->
 <audio id="bg-music" loop>
     <source src="love.mp3" type="audio/mpeg">
 </audio>
 
-</div>
-
 <script>
+const text = "This space is made only for you 💖";
+let i = 0;
 
-function checkPassword() {
-    let pass = document.getElementById("password").value;
-
-    if (pass === "2120") {
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("mainContent").style.display = "block";
-        startPage();
-    } else {
-        alert("Wrong password 💔 Try again");
+function type() {
+    if (i < text.length) {
+        document.getElementById("intro-text").innerHTML += text[i];
+        i++;
+        setTimeout(type, 40);
     }
 }
 
-/* 💖 START MAIN PAGE */
-function startPage() {
-
-    const text = "I created this little space just for you—a place where my heart speaks only for you 💖";
-    let i = 0;
-
-    function type() {
-        if (i < text.length) {
-            document.getElementById("intro-text").innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, 40);
-        }
-    }
-
+window.onload = () => {
     type();
 
     const music = document.getElementById("bg-music");
 
-    // 🔊 mobile autoplay fix
+    // 💖 MOBILE SAFE MUSIC FIX
     const playMusic = () => {
         music.play().catch(() => {});
         document.removeEventListener("click", playMusic);
     };
 
     document.addEventListener("click", playMusic);
+};
 
-    let savedTime = localStorage.getItem("musicTime");
-    if (savedTime) music.currentTime = parseFloat(savedTime);
-
-    setInterval(() => {
-        localStorage.setItem("musicTime", music.currentTime);
-    }, 500);
-}
-
-/* 💖 TRANSITION */
 function goNext() {
-
-    const overlay = document.getElementById("overlay");
-
-    document.body.classList.add("page-zoom-out");
-    overlay.classList.add("active");
-
-    for (let i = 0; i < 25; i++) {
-        let s = document.createElement("div");
-        s.className = "sparkle";
-        s.style.left = Math.random() * window.innerWidth + "px";
-        s.style.top = Math.random() * window.innerHeight + "px";
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 800);
-    }
-
-    for (let i = 0; i < 15; i++) {
-        let h = document.createElement("div");
-        h.className = "heart-burst";
-        h.innerHTML = "❤️";
-        h.style.left = "50%";
-        h.style.top = "50%";
-
-        let x = (Math.random() - 0.5) * 300 + "px";
-        let y = (Math.random() - 0.5) * 300 + "px";
-
-        h.style.setProperty("--x", x);
-        h.style.setProperty("--y", y);
-
-        document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1000);
-    }
-
-    setTimeout(() => {
-        window.location.href = "page2.html";
-    }, 900);
+    window.location.href = "page2.html";
 }
-
 </script>
 
 </body>
